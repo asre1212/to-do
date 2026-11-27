@@ -22,7 +22,7 @@ jobs:
       - name: Stage static app
         run: |
           mkdir _site
-          cp index.html styles.css app.js auto-backup.js manifest.webmanifest sw.js _site/
+          cp index.html styles.css app.js auto-backup.js auto-backup-files.js manifest.webmanifest sw.js _site/
           cp -R assets _site/assets
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
