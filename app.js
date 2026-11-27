@@ -12,6 +12,19 @@ const defaultState = Object.fromEntries(
 
 let activeCategory = "week";
 let state = loadState();
+const autoBackup = globalThis.AutoBackup?.create({id: "minimal-todo", name: "To Do",
+read: () => state,
+  validate(data) {
+    if (!data || !Object.keys(categories).every(key => typeof data[key]?.notes === "string" && Array.isArray(data[key]?.tasks) && data[key].tasks.every(task => typeof task?.id === "string" && typeof task.label === "string" && task.label.trim() && Number.isFinite(task.createdAt)))) throw Error("Invalid To Do backup.");
+    return normalizeImportedState({state:data});
+  },
+  apply(data) {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    clearTimeout(saveTimer); state = data; render(); return true;
+  }
+});
+{ const button = document.getElementById("autoBackupButton");
+if (button && autoBackup) { button.hidden = false; button.addEventListener("click", () => autoBackup.open()); } }
 let saveTimer;
 
 const dateLine = document.querySelector("#dateLine");
@@ -191,6 +204,7 @@ function loadState() {
 
 function persist() {
   localStorage.setItem(storageKey, JSON.stringify(state));
+  autoBackup?.capture();
 }
 
 function normalizeImportedState(imported) {

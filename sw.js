@@ -1,7 +1,8 @@
-const CACHE_NAME = "to-do-pwa-v2";
+const CACHE_NAME = "to-do-pwa-v3";
 const APP_ASSETS = [
   "./",
   "./index.html",
+  "./auto-backup.js",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",

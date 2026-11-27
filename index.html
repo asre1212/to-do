@@ -23,6 +23,7 @@
         <div class="header-tools">
           <p class="date-line" id="dateLine"></p>
           <div class="backup-actions" aria-label="Backup actions">
+<button class="backup-button" id="autoBackupButton" type="button" hidden>Auto Backup</button>
             <button class="backup-button" id="exportData" type="button">Export</button>
             <button class="backup-button" id="importData" type="button">Import</button>
             <input id="importFile" type="file" accept="application/json,.json" hidden />
@@ -95,6 +96,7 @@
       </li>
     </template>
 
+<script src="./auto-backup.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
